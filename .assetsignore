@@ -5,3 +5,7 @@ wrangler.jsonc
 README.md
 CHANGELOG.md
 tests
+.github
+.gitignore
+scripts
+GIS-LAYER.md

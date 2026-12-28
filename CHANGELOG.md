@@ -2,6 +2,12 @@
 
 What changed, and what it means for people using or running the Transportation Projects map.
 
+## 2026-12-28: GIS feature layer
+
+| Change | What users may notice | What it means for staff |
+| --- | --- | --- |
+| A weekly job can copy the map's projects to a feature layer in SECOG's ArcGIS Online | Nothing on the map. Once set up, GIS users can add the layer to their own apps | It does nothing until the one-time setup in `GIS-LAYER.md` is done |
+
 ## 2026-12-28: Security headers, map libraries and CSV export
 
 | Change | What users may notice | What it means for staff |

@@ -1,0 +1,39 @@
+name: Update GIS layer
+
+# Copies the map's projects to SECOG's ArcGIS Online feature layer. Setup: GIS-LAYER.md
+# Pull requests, and runs before the layer is set up, only check that the map loads and count its records.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 10 * * 1"   # Mondays, early morning Eastern
+  push:
+    branches: [main]
+    paths: ["data/**", "index.html", "scripts/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency: gis-layer-${{ github.ref }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node tests/csv.mjs && node tests/publish.mjs
+      - run: npm ci --ignore-scripts
+        working-directory: scripts
+      - name: Update the layer
+        env:
+          DRY_RUN: ${{ github.event_name == 'pull_request' }}
+          ARCGIS_LAYER_URL: ${{ vars.ARCGIS_LAYER_URL }}
+          ARCGIS_CLIENT_ID: ${{ github.event_name != 'pull_request' && secrets.ARCGIS_CLIENT_ID || '' }}
+          ARCGIS_CLIENT_SECRET: ${{ github.event_name != 'pull_request' && secrets.ARCGIS_CLIENT_SECRET || '' }}
+        run: node scripts/publish-gis.mjs

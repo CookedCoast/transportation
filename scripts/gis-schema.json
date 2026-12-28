@@ -1,0 +1,16 @@
+{
+  "Capital_Projects": { "geometry": "MultiPolygon", "fields": {
+    "Project_Key": "str:60", "Project_No": "str:50", "Title": "str:255", "Description": "str:1000", "TIP_Status": "str:120", "TIP_Cycles": "str:60",
+    "TIP_Cost": "float", "Phase": "str:80", "Stage": "str:30", "Scope": "str:20", "Region_Towns": "str:400", "All_Towns": "str:2000", "Routes": "str:1000",
+    "Total_Estimate": "float", "Advertise_Date": "datetime", "Federal_FY": "int32", "State_FY": "int32", "Est_Completion": "datetime",
+    "Funds_Total": "float", "Funds_Federal": "float", "Funds_State": "float", "Funds_Other": "float", "Updated": "datetime" } },
+  "LOTCIP_Projects": { "geometry": "MultiPolygon", "fields": {
+    "Project_Key": "str:60", "Project_No": "str:50", "Title": "str:255", "Town": "str:60", "Project_Type": "str:120", "Status": "str:80",
+    "Application_Cost": "float", "Updated": "datetime" } },
+  "Resurfacing_Projects": { "geometry": "MultiLineString", "fields": {
+    "Project_Key": "str:60", "Project_No": "str:50", "Title": "str:255", "Region_Towns": "str:400", "Route": "str:20", "Program_Year": "int32",
+    "Status": "str:80", "Lane_Miles": "float", "Contractor": "str:120", "Updated": "datetime" } },
+  "TIP_Items_Not_Mapped": { "geometry": "None", "fields": {
+    "Project_Key": "str:60", "TIP_ID": "str:50", "Title": "str:255", "TIP_Cycles": "str:60", "Funding_Type": "str:80", "Revision": "str:120",
+    "Review_Status": "str:60", "TIP_Cost": "float", "Updated": "datetime" } }
+}

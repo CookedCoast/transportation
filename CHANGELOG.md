@@ -15,4 +15,6 @@ What changed, and what it means for people using or running the Transportation P
 | CSV cells that start like a formula (`=`, `+`, `-`, `@`) get a leading `'`. Numbers and a lone `-` are left alone | Rarely, a `'` before a value in an exported file | None |
 | `data/README.md` is no longer published on the site | Nothing | It is still in the repository. The monthly TIP list update works as before |
 
+Cloudflare settings are now in `wrangler.jsonc`, as for the other SECOG sites, so pull requests get a working preview site.
+
 **To undo:** revert the merge on GitHub.

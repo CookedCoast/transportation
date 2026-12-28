@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SECOG Active Transportation Projects</title>
 <meta name="description" content="CTDOT active capital (TIP and non-TIP), LOTCIP and Maintenance Resurfacing projects in the Southeastern Connecticut planning region, with capital funding by source, read live from CTDOT open data services.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
@@ -524,8 +524,8 @@ dl.kv dd a{color:var(--blue)}
   <span>Project areas are approximate; LOTCIP outlines are not exact limits.</span>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.1.0/turf.min.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/turf/turf.min.js"></script>
 <script>
 /* =====================================================================
    CONFIGURATION — edit here
@@ -986,7 +986,7 @@ async function loadRegion(region) {
     interactive: false
   });
   outline.eachLayer(l => {
-    l.bindTooltip(l.feature.properties.Municipality, {permanent: true, direction: 'center', className: 'town-label'});
+    l.bindTooltip(esc(l.feature.properties.Municipality), {permanent: true, direction: 'center', className: 'town-label'});
   });
   townLayer.addLayer(outline);
   map.fitBounds(outline.getBounds(), {padding: [10, 10]});
@@ -1714,7 +1714,8 @@ function toCSV(recs) {
     ...FUND_SOURCES.map(s => ['Funds: ' + s.label, r => r.fund ? FUND_PHASES.reduce((t, p) => t + fv(r.fund, s.f[p.key]), 0) : '']),
     ['Description', r => r.description]
   ];
-  const q = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const q = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]./.test(s) && isNaN(s)) s = "'" + s; // spreadsheets run text that starts like a formula
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   return [cols.map(c => q(c[0])).join(',')].concat(recs.map(r => cols.map(c => q(c[1](r))).join(','))).join('\r\n');
 }
 $('#csv').addEventListener('click', () => {
